@@ -26,4 +26,4 @@ service user-api {
 	get /user/:id (UserInfoReq) returns (UserInfoResp)
 }
 
-//goctl api go -api user.api -dir .
+//goctl api go -api user.api -dir ."C:\Users\zhang~qiqiqi\AppData\Local\Steam++\Plugins\Accelerator\SteamTools.Certificate.cer"

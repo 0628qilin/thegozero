@@ -25,6 +25,6 @@ func NewGetUserLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUserLo
 
 func (l *GetUserLogic) GetUser(in *service.GetUserRequest) (*service.GetUserResponse, error) {
 	// todo: add your logic here and delete this line
-
+	l.Logger.Infof("GetUser, req: %v", in)
 	return &service.GetUserResponse{}, nil
 }
