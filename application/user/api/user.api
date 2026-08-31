@@ -1,0 +1,29 @@
+syntax = "v1"
+
+type (
+	LoginReq {
+		Username string `json:"username"`
+		Password string `json:"password"`
+	}
+	LoginResp {
+		Token string `json:"token"`
+	}
+	UserInfoReq {
+		UserId int64 `path:"id"`
+	}
+	UserInfoResp {
+		UserId   int64  `json:"user_id"`
+		Username string `json:"username"`
+		Email    string `json:"email"`
+	}
+)
+
+service user-api {
+	@handler Login
+	post /user/login (LoginReq) returns (LoginResp)
+
+	@handler GetUserInfo
+	get /user/:id (UserInfoReq) returns (UserInfoResp)
+}
+
+//goctl api go -api user.api -dir .

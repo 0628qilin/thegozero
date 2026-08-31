@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package service;
+option go_package = "./service";
+
+service User {
+    rpc GetUser(GetUserRequest) returns (GetUserResponse);
+}
+
+message GetUserRequest {
+    int64 id = 1;
+}
+
+message GetUserResponse {
+    int64 id = 1;
+    string name = 2;
+}
+
+//goctl rpc protoc ./user.proto --go_out=. --go-grpc_out=. --zrpc_out=./
